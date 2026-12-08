@@ -38,7 +38,9 @@ Relay 1, leg 1. Written 8 Dec 2026 from `docs/RELAY.md` (leg 1) and `docs/PLAN.m
 - `stop()` must end the cartridge's own sounds, timers and animation frames. The machine empties the window itself.
 
 ## The numbers
-- Boxes with no cartridge open: see STATUS.md (counted on the live page, or locally if card 1 still stands).
+- Boxes with no cartridge open: 100, counted on Clive's computer (card 1 still stands, so not on the live page).
+- First load: 117 KB. C5: about 55 KB with its font.
+- The window is 430 px tall at 390 by 664, about 600 at 390 by 844, and about 550 at 1280 by 800.
 
 ## I decided for you
 - On a computer the cabinet stands in the middle of a dark room, 560 px wide at most (the simpler of the plan's two choices).
