@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qrious Business shop floor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080c}
+a{color:#5eead4}a:hover{color:#99f6e4}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes grow{0%{transform:translate(-22%,-12%) scale(.42);opacity:.2;filter:blur(4px)}55%{opacity:1;filter:blur(0)}100%{transform:none;opacity:1}}
+@keyframes spin{0%{transform:translateY(0)}100%{transform:translateY(-66.666%)}}
+@keyframes rise{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@keyframes flip{0%{transform:perspective(700px) rotateY(80deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes eq{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}
+.drift{animation:drift 22s linear infinite}.drift2{animation:drift 34s linear infinite reverse}
+.glow{animation:glow 3.4s ease-in-out infinite}.grow{animation:grow .75s cubic-bezier(.2,.8,.2,1) both}
+.spin{animation:spin .32s linear infinite}.rise{animation:rise .5s ease-out both}
+.scan{animation:scan 5s linear infinite}.flip{animation:flip .6s ease-out both}.eq{animation:eq 1.1s ease-in-out infinite;transform-origin:bottom}
+.tile{transition:border-color .2s,transform .2s}.tile:hover{transform:translateY(-2px)}
+button,a{font-family:inherit}
+@media (prefers-reduced-motion:reduce){.drift,.drift2,.glow,.spin,.scan,.eq{animation:none}.grow,.rise,.flip{animation-duration:.01s}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #07080c; color: #e7e5e4; font-family: Inter, system-ui, sans-serif; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 48px)">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 60px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(7,8,12,.86); z-index: 5">
+<button onClick="{{goWindow}}" style="background: none; border: 0; color: #fafaf9; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: .14em; font-size: 14px; cursor: pointer; padding: 12px 0; min-height: 44px">QRIOUS <span style="color: {{accent}}">BUSINESS</span></button>
+<button onClick="{{goCounter}}" style="background: {{accent}}; color: #07080c; border: 0; border-radius: 999px; padding: 0 16px; min-height: 40px; font-weight: 600; font-size: 13px; cursor: pointer">Plan my project</button>
+</div>
+
+<sc-if value="{{atWindow}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 210px; overflow: hidden; position: relative; border-bottom: 1px solid rgba(255,255,255,.06)">
+<div class="drift" style="white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(94,234,212,.5); padding-top: 22px">make it mean something · launch it tonight · make it mean something · launch it tonight · </div>
+<div class="drift2" style="white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; color: rgba(167,139,250,.35); margin-top: 4px">wish · spin · swipe · fly · build · wish · spin · swipe · fly · build · wish · spin · swipe · fly · build · </div>
+<div class="glow" style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #5eead4"></div>
+</div>
+<div style="padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #5eead4">THE SHOP IS OPEN</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 700; color: #fafaf9">Things that work, made with you.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #a8a29e">Websites and small tools for your business, planned in one conversation and built in days. Walk round. Everything in here is something Clive has already made.</p>
+<div style="display: flex; gap: 12px; margin-top: 8px">
+<button onClick="{{goFloor}}" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #5eead4; background: #5eead4; color: #07080c; font-size: 16px; font-weight: 600; cursor: pointer">Step inside</button>
+<button onClick="{{goCounter}}" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fafaf9; font-size: 16px; font-weight: 500; cursor: pointer">See the prices</button>
+</div>
+</div>
+<div style="margin-top: auto; padding: 16px 24px 24px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13px; line-height: 1.5; color: #8f8782">The shop at the front of Clive's Workshop. See how it is all made at <a href="https://qriouscoding.com/">qriouscoding.com</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{atFloor}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0; overflow-y: auto; padding: 20px 16px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div class="rise">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #8f8782">THE SHOP FLOOR</div>
+<h2 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #fafaf9">Six counters. Tap one.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<button class="tile rise" onClick="{{t.pick}}" style="text-align: left; min-height: 168px; padding: 14px; border-radius: 16px; border: 1px solid {{t.edge}}; background: rgba(255,255,255,.03); color: #e7e5e4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; animation-delay: {{t.delay}}">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{t.color}}">{{t.num}}</span>
+<sc-if value="{{t.hasImg}}" hint-placeholder-val="{{ false }}">
+<img src="{{t.img}}" alt="" style="width: 100%; height: 62px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid {{t.edge}}">
+</sc-if>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; color: #fafaf9">{{t.name}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #a8a29e">{{t.line}}</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{goWall}}" style="margin-top: 2px; overflow: hidden; border-radius: 14px; border: 1px solid rgba(167,139,250,.45); background: rgba(167,139,250,.06); padding: 12px 0; cursor: pointer; text-align: left; min-height: 48px">
+<div class="drift" style="white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #c4b5fd">NEXT DOOR · Therapy Web Designs · websites for therapists and wellness professionals · NEXT DOOR · Therapy Web Designs · websites for therapists and wellness professionals · </div>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{inCounter}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0; overflow-y: auto; padding: 14px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<button onClick="{{goFloor}}" style="align-self: flex-start; background: none; border: 0; color: #a8a29e; font-size: 14px; cursor: pointer; min-height: 44px; padding: 0">‹ Shop floor</button>
+
+<sc-if value="{{atWish}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #5eead4">01 · THE WISH MACHINE</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1; color: #fafaf9">What does your business wish for?</h2>
+<label for="wish" style="font-size: 14px; color: #a8a29e">Type it the way you would say it</label>
+<input id="wish" value="{{wish}}" onChange="{{onWish}}" placeholder="More people booking in, a game for my customers..." style="min-height: 52px; border-radius: 12px; border: 1px solid rgba(94,234,212,.5); background: #0d1117; color: #fafaf9; padding: 0 14px; font-size: 16px; font-family: Inter, sans-serif">
+<button onClick="{{pull}}" style="min-height: 52px; border-radius: 12px; border: 0; background: #5eead4; color: #07080c; font-weight: 600; font-size: 16px; cursor: pointer">Pull the lever</button>
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ false }}">
+<div class="flip" style="border-radius: 16px; border: 1px solid #5eead4; background: #0b1514; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 40px rgba(94,234,212,.18)">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .16em; color: #5eead4">YOUR CARD</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #fafaf9">{{card.title}}</div>
+<div style="font-size: 14px; line-height: 1.5; font-style: italic; color: #d6d3d1">{{card.line}}</div>
+<div style="font-size: 14px; color: #fafaf9"><strong>What we would make:</strong> {{card.service}}</div>
+<img src="{{card.img}}" alt="{{card.like}}" style="width: 100%; height: 120px; object-fit: cover; object-position: top; border-radius: 10px">
+<div style="font-size: 13px; color: #a8a29e">Like this one: {{card.like}}</div>
+<button onClick="{{goCounter}}" style="min-height: 46px; border-radius: 10px; border: 1px solid #5eead4; background: transparent; color: #5eead4; font-weight: 600; font-size: 15px; cursor: pointer">Plan this with Clive</button>
+</div>
+</sc-if>
+<div style="font-size: 12px; color: #8f8782">Nothing you type leaves this page.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{atWall}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #a78bfa">03 · THE VISUALISER WALL</div>
+<div style="border-radius: 14px; border: 1px solid rgba(167,139,250,.5); background: #000; overflow: hidden; padding: 16px 0 14px">
+<div class="drift" style="white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #fafaf9">words that fly · in time with the song · words that fly · in time with the song · </div>
+<div class="drift2" style="white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #f472b6; margin-top: 6px">paste your lyrics · tap along · choose a look · share a link · paste your lyrics · tap along · choose a look · share a link · </div>
+<div style="padding: 12px 16px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #a8a29e"><span>Fly By Words</span><a href="https://flybywords.com/">Open it</a></div>
+</div>
+<div class="glow" style="border-radius: 14px; border: 2px solid #c4b5fd; background: #120d1f; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .2em; color: #c4b5fd">BILLBOARD · NEXT DOOR</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fafaf9">Therapy Web Designs</div>
+<div style="font-size: 14px; line-height: 1.5; color: #d6d3d1">Websites for therapists and wellness professionals. The same care, in a shop of its own.</div>
+<a href="https://therapywebdesigns.co.uk/" style="font-size: 14px; color: #c4b5fd">Walk next door</a>
+</div>
+<div style="border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: #000; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="height: 70px; display: flex; align-items: flex-end; gap: 5px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="18">
+<div class="eq" style="flex: 1; height: 100%; border-radius: 3px; background: {{b.color}}; animation-delay: {{b.delay}}"></div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #a8a29e"><span>pocvj, live visuals</span><span>Planned</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{atCases}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #fbbf24">04 · UNDER GLASS</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #fafaf9">Made here, all of them live.</h2>
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="8">
+<div style="border-radius: 14px; border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.04); overflow: hidden">
+<img src="{{c.img}}" alt="{{c.alt}}" style="display: block; width: 100%; height: 150px; object-fit: cover; object-position: top">
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #fafaf9">{{c.name}}</div>
+<div style="font-size: 13px; line-height: 1.45; color: #a8a29e">{{c.line}}</div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 2px">
+<a href="{{c.link}}" style="color: #fbbf24">Visit</a>
+<a href="{{c.bay}}" style="color: #fbbf24">How it was made</a>
+<button onClick="{{goCounter}}" style="background: none; border: 0; padding: 0; color: #fafaf9; font-size: 13px; text-decoration: underline; cursor: pointer">Want one like this?</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{atWorkshop}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #4ade80">05 · THE WORKSHOP WINDOW</div>
+<div style="border-radius: 22px; padding: 14px; background: #1c1b19; border: 1px solid #3f3d39">
+<div style="position: relative; overflow: hidden; border-radius: 14px; background: #031a0b; padding: 16px 14px; min-height: 300px; box-shadow: inset 0 0 40px rgba(0,0,0,.8)">
+<div aria-hidden="true" class="scan" style="position: absolute; left: 0; right: 0; top: 0; height: 36px; background: rgba(74,222,128,.07)"></div>
+<sc-for list="{{feed}}" as="l" hint-placeholder-count="8">
+<div class="rise" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.75; color: #4ade80; animation-delay: {{l.delay}}">{{l.text}}</div>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 13px; line-height: 1.5; color: #a8a29e">In the real shop these lines are read from the workshop's own files, so they are always true.</div>
+<a href="https://qriouscoding.com/" style="font-size: 15px; color: #4ade80">Walk through to the workshop</a>
+</div>
+</sc-if>
+
+<sc-if value="{{atCounter}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #f5f5f4">06 · THE COUNTER</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #fafaf9">Honest prices, no checkout pressure.</h2>
+<sc-for list="{{prices}}" as="p" hint-placeholder-count="5">
+<div style="border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #fafaf9">{{p.name}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5eead4; white-space: nowrap">{{p.price}}</span>
+</div>
+<span style="font-size: 13px; line-height: 1.45; color: #a8a29e">{{p.line}}</span>
+</div>
+</sc-for>
+<button style="min-height: 52px; border-radius: 12px; border: 0; background: #fafaf9; color: #07080c; font-weight: 600; font-size: 16px; cursor: pointer">Book a planning call</button>
+<div style="font-size: 12px; color: #8f8782">Opens [YOUR TIDYCAL LINK]. Therapists: <a href="https://therapywebdesigns.co.uk/">Therapy Web Designs is next door</a>.</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{fruit}}" hint-placeholder-val="{{ false }}">
+<div class="grow" style="position: absolute; inset: 0; z-index: 10; background: #0b0510; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; box-sizing: border-box; overflow-y: auto; border: 2px solid #f472b6; border-radius: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #f472b6">02 · QRIOUS FRUITY</span>
+<button onClick="{{closeFruit}}" aria-label="Close the fruit machine" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(244,114,182,.5); background: transparent; color: #f472b6; font-size: 20px; cursor: pointer">×</button>
+</div>
+<img src="{{fruityImg}}" alt="Qrious Fruity, the Department's neon fruit machine" style="width: 100%; border-radius: 12px; box-shadow: 0 0 36px rgba(244,114,182,.35)">
+<div class="glow" style="text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #f472b6; letter-spacing: .06em">PULL FOR INSPIRATION</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="3">
+<div style="height: 76px; overflow: hidden; border-radius: 10px; border: 1px solid #f472b6; background: #1a0b16">
+<sc-if value="{{spinning}}" hint-placeholder-val="{{ false }}">
+<div class="spin">
+<sc-for list="{{r.strip}}" as="s" hint-placeholder-count="9">
+<div style="height: 76px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; color: #fde68a">{{s}}</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{still}}" hint-placeholder-val="{{ true }}">
+<div style="height: 76px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; color: #fde68a">{{r.stop}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<button onClick="{{spin}}" style="min-height: 52px; border-radius: 12px; border: 0; background: #f472b6; color: #0b0510; font-weight: 700; font-size: 16px; cursor: pointer">Pull the lever</button>
+<sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
+<div class="flip" style="text-align: center; font-size: 14px; line-height: 1.5; color: #fbcfe8">Payout: one song and one card. The machine cannot take anything.</div>
+</sc-if>
+<a href="https://qriousfruity.com/" style="text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #f472b6; color: #f472b6; font-weight: 600; text-decoration: none">Step through to the real machine</a>
+<div style="text-align: center; font-size: 12px; color: #a8a29e">18+. Pays out in songs and messages, never money.</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { at: 'window', wish: '', card: null, fruit: false, spinning: false, won: false, stops: ['Q', '7', '★'] };
+  timers = [];
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  renderVals() {
+    const s = this.state;
+    const B = '/_blob/';
+    const img = {
+      fruity: B + '89acc24895620b3276d15dced5573bd6', fbw: B + 'cf0865ef6a6053ef94121cfcbd63c280',
+      lsw: B + 'e8be0af7ea3454da5c29448827874106', art: B + '6f9419d80ad191f7657cc0fade6a8d6d',
+      launch: B + '725ff199804e1849b537b87fe68341c0', cfh: B + '2f3c39f4912cbf14d468bfacc5e45e1c',
+      radio: B + 'c33d2deab82dcd040e8950103fc33c2c', therapy: B + '90ee731f3a3a1396c534d4587c319696'
+    };
+    const go = (at) => () => this.setState({ at: at, fruit: false });
+    const accents = { window: '#5eead4', floor: '#5eead4', wish: '#5eead4', wall: '#a78bfa', cases: '#fbbf24', workshop: '#4ade80', counter: '#f5f5f4' };
+    const accent = s.fruit ? '#f472b6' : accents[s.at];
+    const rawTiles = [
+      { num: '01', name: 'The Wish Machine', line: 'Make a wish for your business. Get a card.', color: '#5eead4', at: 'wish' },
+      { num: '02', name: 'Qrious Fruity', line: 'Tap the machine. It pays in songs.', color: '#f472b6', fruit: true, img: img.fruity },
+      { num: '03', name: 'Visualiser wall', line: 'Words that fly, and a billboard.', color: '#a78bfa', at: 'wall' },
+      { num: '04', name: 'Under glass', line: 'Eight projects, all live.', color: '#fbbf24', at: 'cases' },
+      { num: '05', name: 'Workshop window', line: 'What is being built right now.', color: '#4ade80', at: 'workshop' },
+      { num: '06', name: 'The counter', line: 'Prices, and a planning call.', color: '#f5f5f4', at: 'counter' }
+    ];
+    const tiles = rawTiles.map((t, i) => ({
+      ...t, hasImg: !!t.img, edge: t.color + '66', delay: (i * 0.06) + 's',
+      pick: t.fruit ? () => this.setState({ fruit: true, won: false }) : go(t.at)
+    }));
+    const cards = [
+      { keys: ['song', 'music', 'band', 'lyric', 'artist', 'gig', 'singer'], title: 'The Words Will Fly', line: 'The Department observes: a song heard once is forgotten. A song seen is shared.', service: 'A visualiser or lyric page for your music', like: 'Fly By Words', img: img.fbw },
+      { keys: ['game', 'fun', 'play', 'engage', 'loyal', 'return', 'customer'], title: 'The Lever Is Pulled', line: 'Notice filed: people return to places that let them play.', service: 'A small game that brings people back', like: 'Qrious Fruity', img: img.fruity },
+      { keys: ['teach', 'learn', 'course', 'guide', 'train', 'coach', 'lesson'], title: 'One Thought To A Page', line: 'Advisory: a lesson in small pieces is a lesson finished.', service: 'Swipe books and guides for what you teach', like: 'LineSwiper', img: img.lsw },
+      { keys: ['idea', 'launch', 'start', 'new', 'app'], title: 'The Launch Window Is Open', line: 'Memo: most ideas wait for permission. This one has it.', service: 'From idea to a live site, planned with you', like: 'Qrious Idea Launcher', img: img.launch },
+      { keys: [], title: 'A Shop Window That Works Late', line: 'The Department notes: a wish written down is already half a plan.', service: 'A website you can edit and own, built in a day or two', like: 'Coding for Humanity, live in an evening', img: img.cfh }
+    ];
+    const pull = () => {
+      const w = (s.wish || '').toLowerCase();
+      const c = cards.find((k) => k.keys.some((x) => w.includes(x))) || cards[cards.length - 1];
+      this.setState({ card: null });
+      this.later(() => this.setState({ card: c }), 60);
+    };
+    const syms = ['Q', '7', '★', '♪', '◆'];
+    const reels = [0, 1, 2].map((i) => {
+      const base = [syms[i], syms[(i + 2) % 5], syms[(i + 4) % 5]];
+      return { strip: base.concat(base, base), stop: s.stops[i] };
+    });
+    const spin = () => {
+      if (s.spinning) return;
+      this.setState({ spinning: true, won: false });
+      this.later(() => this.setState({ spinning: false, won: true, stops: [0, 1, 2].map(() => syms[Math.floor(Math.random() * 5)]) }), 1400);
+    };
+    const cases = [
+      { name: 'Fly By Words', line: 'A words visualiser for independent artists: paste your lyrics, tap along, choose a look, share a link.', link: 'https://flybywords.com/', slug: 'fly-by-words', img: img.fbw },
+      { name: 'Qrious Fruity', line: 'A neon fruit machine from the Department that pays out in message-led songs, never money.', link: 'https://qriousfruity.com/', slug: 'qrious-fruity', img: img.fruity },
+      { name: 'LineSwiper', line: 'Short books you swipe through, one thought to a page.', link: 'https://lineswiper.com/', slug: 'lineswiper', img: img.lsw },
+      { name: 'QriousArt', line: 'A sketchbook that remembers every stroke, then draws the picture again from the first line.', link: 'https://qriousart.com/', slug: 'qriousart', img: img.art },
+      { name: 'Qrious Idea Launcher', line: 'Shows what has been launched, how long each took, and invites your idea.', link: 'https://qriousidealauncher.com/', slug: 'qrious-idea-launcher', img: img.launch },
+      { name: 'Coding for Humanity', line: 'One page and a pledge: code should give back more than it takes. Begun in an evening.', link: 'https://codingforhumanity.com/', slug: 'coding-for-humanity', img: img.cfh },
+      { name: 'Spam Radio', line: 'A radio of selected poetry and music, from the pasting era.', link: 'https://spamradio.co.uk/', slug: 'spam-radio', img: img.radio },
+      { name: 'Qrious Therapy', line: 'A night sky of videos, podcasts, books and words.', link: 'https://qrioustherapy.com/', slug: 'qrious-therapy', img: img.therapy }
+    ].map((c) => ({ ...c, alt: 'The front of ' + c.name, bay: 'https://qriouscoding.com/bench/' + c.slug + '/' }));
+    const feed = [
+      '> WORKSHOP FEED, 8 DEC 2026', '> 18 projects on the bench', "> Clive's Workshop, leg A: live",
+      '> home page: 9,673 boxes down to 512', '> Qrious Fruity: 8 of 9 legs live', '> Fly By Words, run 19: 18 legs, done',
+      '> QriousArt: live since 7 Dec', '> next: the monitor, leg B _'
+    ].map((t, i) => ({ text: t, delay: (0.3 + i * 0.35) + 's' }));
+    const prices = [
+      { name: 'Planning consultation', price: '[YOUR PRICE]', line: 'An online interview, then the pictures. Keep the plan, or hand it over for a build.' },
+      { name: 'Website, built in a day or two', price: 'from £400', line: 'Client-editable, and yours to own. Price depends on what it needs to do.' },
+      { name: 'Hosting', price: '£100 a year', line: 'On Clive’s own hosting, looked after.' },
+      { name: 'Hire Clive as your project developer', price: '[YOUR PRICE]', line: 'For a bigger idea that needs planning, building and launching.' },
+      { name: 'Mentoring', price: '£60 an hour', line: 'Learn the method and build it yourself, with help.' }
+    ];
+    const barColors = ['#a78bfa', '#f472b6', '#5eead4'];
+    const bars = Array.from({ length: 18 }, (_, i) => ({ color: barColors[i % 3], delay: ((i * 0.13) % 1.1).toFixed(2) + 's' }));
+    return {
+      accent, tiles, cases, feed, prices, bars, reels, spin,
+      atWindow: s.at === 'window', atFloor: s.at === 'floor', inCounter: !['window', 'floor'].includes(s.at),
+      atWish: s.at === 'wish', atWall: s.at === 'wall', atCases: s.at === 'cases', atWorkshop: s.at === 'workshop', atCounter: s.at === 'counter',
+      goWindow: go('window'), goFloor: go('floor'), goCounter: go('counter'), goWall: go('wall'),
+      wish: s.wish, onWish: (e) => this.setState({ wish: e.target.value }), pull,
+      card: s.card || {}, hasCard: !!s.card,
+      fruit: s.fruit, closeFruit: () => this.setState({ fruit: false, spinning: false }),
+      spinning: s.spinning, still: !s.spinning, won: s.won, fruityImg: img.fruity
+    };
+  }
+}
+</script>
+</body>
+</html>
