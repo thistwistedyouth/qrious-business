@@ -27,3 +27,7 @@ One line per decision Clive has made, the date and his words in quotes. Read bef
 - 8 Dec 2026, leg 1: the sketch's "Inter" font is Atkinson Hyperlegible here (the house reading font); Fraunces for C5's Paper look is copied from twd-site-kit and lives only in C5's folder.
 - 8 Dec 2026, leg 1: in C5 the "Generate ideas" key reads "Three more ideas" once ideas are showing, and one quiet line says "Sample businesses, made up to show the idea. Nothing here is kept or sent."
 - 8 Dec 2026, leg 1: the project was put on Clive's computer at twd-workspace/qrious-business, beside the others.
+- 8 Dec 2026, leg 2: the two songs and their words were taken from flybywords.com's own open files (fly-by-words' code holds no song files). To change a song: swap the file in public/carts/fly-by-words/songs/ and its lines in words.js.
+- 8 Dec 2026, leg 2: C1's backdrop moves with the song's own sound; the chaos pad's corners are CALM, FIRE, NIGHT, BLOOM laid over the look; Super Evolve changes about every 0.6 s while held (one change a press under Less motion). In public/carts/fly-by-words/cart.js (CORNERS, BEAT).
+- 8 Dec 2026, leg 2: no artist name is shown in C1, only the song titles as the plan spells them.
+- 8 Dec 2026, leg 2: C4 pays out a line naming what the real machine would pay, then a Department line picked from nuggets.js without the gambling words. The list is PAYOUT in public/carts/fruity/cart.js.

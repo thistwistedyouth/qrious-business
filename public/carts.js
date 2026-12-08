@@ -14,10 +14,10 @@
 // What machine gives a cartridge is listed at the top of machine.js.
 
 export const CARTS = [
-  { id: 'fly-by-words', code: 'C1', label: 'Fly By Words', colour: '#a78bfa', summary: 'Songs, with their words flying in time.', link: 'https://flybywords.com/', ready: false },
+  { id: 'fly-by-words', code: 'C1', label: 'Fly By Words', colour: '#a78bfa', summary: 'Songs, with their words flying in time.', link: 'https://flybywords.com/', ready: true, css: true },
   { id: 'qriousart', code: 'C2', label: 'QriousArt', colour: '#fb923c', summary: 'A drawing that replays itself, stroke by stroke.', link: 'https://qriousart.com/', ready: false },
   { id: 'coding-for-humanity', code: 'C3', label: 'Coding for Humanity', colour: '#f0b44c', summary: 'A pledge, and a stamp to press.', link: 'https://codingforhumanity.com/', ready: false },
-  { id: 'fruity', code: 'C4', label: 'Qrious Fruity', colour: '#f472b6', summary: 'A fruit machine that cannot take anything.', link: 'https://qriousfruity.com/', ready: false },
+  { id: 'fruity', code: 'C4', label: 'Qrious Fruity', colour: '#f472b6', summary: 'A fruit machine that cannot take anything.', link: 'https://qriousfruity.com/', ready: true, css: true },
   { id: 'your-business', code: 'C5', label: 'Your business', colour: '#5eead4', summary: 'A site that changes its look, and ideas for your business.', link: '', ready: true, css: true },
   { id: 'roms', code: 'C6', label: 'Template ROMs', colour: '#4ade80', summary: 'The parts Clive can build into your project.', link: '', ready: false }
 ];

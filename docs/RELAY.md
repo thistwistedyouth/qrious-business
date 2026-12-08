@@ -22,7 +22,7 @@ If time or a check runs short, a working machine with fewer cartridges is what r
 | Leg | What | Model | State |
 |---|---|---|---|
 | 1 | The machine, the slot, the plan sheet, and C5 Your business | Opus, high | DONE 8 Dec 2026 (brief 01) |
-| 2 | C1 Fly By Words with the two songs, and C4 Qrious Fruity | Opus, high | waiting |
+| 2 | C1 Fly By Words with the two songs, and C4 Qrious Fruity | Opus, high | DONE 8 Dec 2026 (brief 02) |
 | 3 | C2 QriousArt, C3 Coding for Humanity, and C6 Template ROMs | Opus, high | waiting |
 | 4 | The walk, PARTS.md, the diary on qriouscoding.com. THEN THE ONE STOP | Sonnet, high | waiting |
 | 5 | After Clive's reply: his changes and the last walk | Sonnet, high | waiting |
