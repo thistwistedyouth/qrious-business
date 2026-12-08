@@ -18,5 +18,5 @@ On Clive's computer, in the folder `twd-workspace/qrious-business`, run `python 
 - At the stop: listen to the two songs in C1 and say they are the right ones. "You the Glitch" has 17 lines still to tap on Fly By Words, so in C1 its words stop at about 2:31 while the song plays on; once tapped there, a leg can copy the new times.
 
 ## Known issues
-- THE UPLOAD IS REFUSED AT THE LOGIN (card 1 in docs/RELAY.md): three runs so far, the same answer each time. FTP_USERNAME or FTP_PASSWORD needs entering again.
+- THE UPLOAD IS REFUSED AT THE LOGIN (card 1 in docs/RELAY.md): four runs so far (the last, leg 2's, run 48113988076), the same answer each time. FTP_USERNAME or FTP_PASSWORD needs entering again.
 - No leg has yet seen the machine on the live site or on a real phone. Leg 4's walk must, once card 1 is mended.
