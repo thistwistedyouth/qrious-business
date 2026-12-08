@@ -1,0 +1,2 @@
+# The front page is index.html. The host put its own holding page (index.php) in the folder, which would otherwise be shown first.
+DirectoryIndex index.html
