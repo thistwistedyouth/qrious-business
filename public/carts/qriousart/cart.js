@@ -114,10 +114,11 @@ export function mount(win, machine) {
   let playing = false, raf = 0, clock = 0, lastFrame = 0, si = 0, pi = 0, pt = 0, inStroke = false, rStroker = null, starts = [], paused = false;
 
   // ---------------------------------------------------------------- the paper
-  const canvas = h('canvas', { class: 'qa-paper', role: 'img', 'aria-label': 'Drawing paper. Draw with a finger, a pencil or the mouse.' });
+  const canvas = h('canvas', { class: 'qa-paper', role: 'application', tabindex: '0', 'aria-label': 'Drawing paper. Draw with a finger, a pencil or the mouse. By keyboard, the arrow keys draw, and with Shift they move the pen without drawing.' });
+  const pen = h('span', { class: 'qa-pen', 'aria-hidden': 'true' });
   const hint = h('p', { class: 'qa-hint', 'aria-hidden': 'true', text: 'Draw something here' });
   const tag = h('p', { class: 'qa-tag', 'aria-hidden': 'true', text: 'QRIOUSART · IT REMEMBERS EVERY STROKE' });
-  const stage = h('div', { class: 'qa-stage' }, canvas, hint, tag);
+  const stage = h('div', { class: 'qa-stage' }, canvas, pen, hint, tag);
   const ctx = canvas.getContext('2d');
   let base = makeCanvas(1, 1), bctx = base.getContext('2d');   // the strokes already finished, on paper
   let buf = makeCanvas(1, 1), fctx = buf.getContext('2d');     // the stroke being drawn now
@@ -241,6 +242,28 @@ export function mount(win, machine) {
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('lostpointercapture', up);
+
+  // The keyboard's pen: each arrow press draws a short line from where the pen is (Shift only moves it).
+  const at = { x: 0.5, y: 0.5 };
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  function placePen() { pen.style.left = (at.x * 100) + '%'; pen.style.top = (at.y * 100) + '%'; }
+  function onArrow(e) {
+    const way = ARROWS[e.key];
+    if (!way || e.altKey || e.ctrlKey || e.metaKey || liveId !== null) return;
+    e.preventDefault();
+    if (playing) finishReplay();
+    const from = { x: at.x, y: at.y };
+    at.x = Math.min(1, Math.max(0, at.x + way[0] * 14 * k / W));
+    at.y = Math.min(1, Math.max(0, at.y + way[1] * 14 * k / H));
+    placePen();
+    if (e.shiftKey || points >= MAX_POINTS) return;
+    const s = { ink: inkAt, mirror, seed: (Math.random() * 1e9) | 1, gap: 0, p: [from.x, from.y, 0.5, 0, 0, at.x, at.y, 0.5, 60, 0] };
+    const st = begin(s); addPoint(st, s, 0); addPoint(st, s, 5); commit(INKS[s.ink]);
+    log.push(s); points += 2;
+    show(); changed();
+  }
+  canvas.addEventListener('keydown', onArrow);
+  placePen();
 
   function changed() {
     const empty = !log.length;

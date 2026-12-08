@@ -153,6 +153,13 @@ html:not(.js) .cabinet { display: none; }
 .billboard a { color: var(--amber); }
 .small { font-size: 12px; line-height: 1.45; color: var(--mute); }
 
+/* ---------------------------------------------------------------- a computer: all six cartridges in view, no sideways scrolling with a mouse */
+@media (min-width: 768px) {
+  .row { gap: 6px; }
+  .row .chip { flex: 1 1 0; min-width: 0; padding: 4px 7px; }
+  .row .chip-name { white-space: normal; line-height: 1.15; }
+}
+
 /* ---------------------------------------------------------------- short phones (390 by 664) */
 @media (max-height: 700px) {
   .cabinet { gap: 6px; padding-top: 8px; }

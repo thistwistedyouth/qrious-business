@@ -21,7 +21,10 @@
 
 .qa-foot { flex-shrink: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 10px 9px; flex-wrap: wrap; }
 .qa-note { margin: 0; font-size: 11px; color: #6f665a; }
-.qa-step { font-size: 12px; font-weight: 700; color: #a8431f; }
+.qa-step { display: inline-block; padding: 5px 0; font-size: 12px; font-weight: 700; color: #a8431f; }
+.qa-paper:focus-visible { outline: 3px solid #fb923c; outline-offset: -3px; }
+.qa-pen { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #c2410c; box-shadow: 0 0 0 2px #f6f1e7; pointer-events: none; display: none; }
+.qa-paper:focus-visible ~ .qa-pen { display: block; }
 .qa-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 
 @container window (max-height: 470px) {
