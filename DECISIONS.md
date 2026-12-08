@@ -31,3 +31,6 @@ One line per decision Clive has made, the date and his words in quotes. Read bef
 - 8 Dec 2026, leg 2: C1's backdrop moves with the song's own sound; the chaos pad's corners are CALM, FIRE, NIGHT, BLOOM laid over the look; Super Evolve changes about every 0.6 s while held (one change a press under Less motion). In public/carts/fly-by-words/cart.js (CORNERS, BEAT).
 - 8 Dec 2026, leg 2: no artist name is shown in C1, only the song titles as the plan spells them.
 - 8 Dec 2026, leg 2: C4 pays out a line naming what the real machine would pay, then a Department line picked from nuggets.js without the gambling words. The list is PAYOUT in public/carts/fruity/cart.js.
+- 8 Dec 2026, leg 4: on a computer all six chips share the row, long names on two lines.
+- 8 Dec 2026, leg 4: in C2 the arrow keys draw (Shift moves the pen without drawing), so a keyboard can use it.
+- 8 Dec 2026, leg 4: the bay on qriouscoding.com has no `link:` until the site is live, because its door would say live.
