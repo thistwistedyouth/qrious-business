@@ -1,0 +1,175 @@
+/* The machine's look: night-time boutique. Dark, soft neon, nothing flashing.
+   Neon breathes: every change takes 300 ms or more. Under Less motion it stands nearly still. */
+
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --bg: #050608;
+  --ink: #e7e5e4;
+  --bright: #fafaf9;
+  --mute: #a8a29e;
+  --pink: #f472b6;
+  --amber: #fbbf24;
+  --teal: #5eead4;
+  --violet: #c4b5fd;
+  --read: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --show: "Space Grotesk", var(--read);
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--read); -webkit-text-size-adjust: 100%; }
+button { font-family: inherit; cursor: pointer; }
+a { color: var(--teal); }
+a:hover { color: #99f6e4; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the plain page (scripts off) */
+.js .plain { display: none; }
+html:not(.js) .cabinet { display: none; }
+.plain { max-width: 40em; margin: 0 auto; padding: 28px 20px 40px; line-height: 1.55; }
+.plain h1 { margin: 0 0 12px; font-family: var(--show); font-size: 32px; letter-spacing: .06em; color: #fdf2f8; text-shadow: 0 0 14px rgba(244, 114, 182, .7); }
+.plain h2 { margin: 26px 0 8px; font-family: var(--show); font-size: 19px; color: var(--bright); }
+.plain-tag { margin: 0 0 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--violet); }
+.plain ul { padding-left: 1.2em; }
+.plain li { margin: 6px 0; }
+
+/* ---------------------------------------------------------------- the cabinet: one screen, no page scrolling */
+.js body { overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #140d1c 0%, var(--bg) 60%) var(--bg); }
+.cabinet {
+  --accent: var(--violet);
+  width: 100%; max-width: 560px; height: 100vh; height: 100dvh; margin: 0 auto;
+  padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+}
+
+/* the marquee */
+.marquee {
+  flex-shrink: 0; border-radius: 56px 56px 14px 14px; border: 2px solid var(--pink); background: #0d0a14;
+  padding: 10px 14px 9px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  box-shadow: 0 0 22px rgba(244, 114, 182, .25);
+}
+.presents { margin: 0; font-family: var(--mono); font-size: 9px; letter-spacing: .2em; color: var(--violet); text-align: center; }
+.title { margin: 0; font-family: var(--show); font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: .06em; color: #fdf2f8; text-shadow: 0 0 14px rgba(244, 114, 182, .8); }
+.bulbs { display: flex; gap: 12px; padding: 3px 0 1px; }
+.bulbs i { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px var(--pink); opacity: .4; animation: bulb 3.9s ease-in-out infinite; }
+.bulbs i:nth-child(3n+2) { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.bulbs i:nth-child(3n) { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+.bulbs i:nth-child(2) { animation-delay: .3s; } .bulbs i:nth-child(3) { animation-delay: .6s; } .bulbs i:nth-child(4) { animation-delay: .9s; }
+.bulbs i:nth-child(5) { animation-delay: 1.2s; } .bulbs i:nth-child(6) { animation-delay: 1.5s; } .bulbs i:nth-child(7) { animation-delay: 1.8s; }
+.bulbs i:nth-child(8) { animation-delay: 2.1s; } .bulbs i:nth-child(9) { animation-delay: 2.4s; } .bulbs i:nth-child(10) { animation-delay: 2.7s; }
+.bulbs i:nth-child(11) { animation-delay: 3s; } .bulbs i:nth-child(12) { animation-delay: 3.3s; } .bulbs i:nth-child(13) { animation-delay: 3.6s; }
+@keyframes bulb { 0%, 100% { opacity: .4; } 35% { opacity: 1; } 70% { opacity: .4; } }
+
+/* the ticker */
+.ticker { height: 26px; flex-shrink: 0; border-radius: 8px; background: #000; border: 1px solid #3a2a10; overflow: hidden; display: flex; align-items: center; }
+.ticker-line { white-space: pre; font-family: var(--mono); font-size: 12px; color: var(--amber); text-shadow: 0 0 6px rgba(251, 191, 36, .6); padding-left: 10px; animation: drift 80s linear infinite; will-change: transform; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker.still { justify-content: center; }
+.ticker.still .ticker-line { animation: none; padding: 0 8px; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s ease; }
+.ticker-line.out { opacity: 0; }
+
+/* the cartridge row: the one box on the machine that scrolls on its own */
+.row { display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; padding: 3px 3px 4px; margin: -3px -3px 0; scrollbar-width: thin; scrollbar-color: #33303a transparent; }
+.chip {
+  flex: 1 0 auto; min-width: 92px; height: 54px; border-radius: 10px 10px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, .14); border-top: 5px solid var(--c); background: #0b0b0e; color: #c7c2bd;
+  padding: 4px 10px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; text-align: left;
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.chip-code { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; color: var(--c); }
+.chip-name { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.chip:hover { color: var(--bright); border-color: rgba(255, 255, 255, .3); border-top-color: var(--c); }
+.chip[aria-selected="true"] { background: #16141c; color: var(--bright); border-color: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 35%, transparent); }
+.row.breathe .chip { animation: chip-breath 1.8s ease-in-out 1 both; animation-delay: calc(.6s + var(--i) * .45s); }
+@keyframes chip-breath { 0%, 100% { box-shadow: 0 0 0 transparent; } 50% { box-shadow: 0 0 16px color-mix(in srgb, var(--c) 60%, transparent); border-color: var(--c); color: var(--bright); } }
+
+/* the window: takes all the height left over. A size container, so a cartridge can tighten up on a short phone. */
+.window {
+  flex: 1 1 0; min-height: 0; border-radius: 16px; border: 2px solid var(--accent); background: #000; overflow: hidden; position: relative;
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 25%, transparent);
+  transition: border-color .5s ease, box-shadow .5s ease;
+  display: grid; container-type: size; container-name: window;
+}
+.window > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.window:focus { outline: none; }
+
+/* the idle screen, and the Department's notices */
+.idle, .notice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; animation: arrive .5s ease-out both; }
+.idle-big { margin: 0; font-family: var(--show); font-size: clamp(26px, 9cqw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: .06em; color: #fff; text-shadow: 0 0 14px var(--pink), 0 0 34px rgba(244, 114, 182, .6); animation: neon 4.8s ease-in-out infinite; }
+.idle-line { margin: 0; min-height: 3em; max-width: 26em; font-size: 15px; line-height: 1.5; color: var(--ink); transition: opacity .4s ease; }
+.idle-line.out { opacity: 0; }
+.idle-hint { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.notice-tag { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--amber); }
+.notice-text { margin: 0; max-width: 20em; font-family: var(--show); font-size: 20px; line-height: 1.3; color: var(--bright); }
+@keyframes neon { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+@keyframes arrive { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+/* the coin slot */
+.slot {
+  min-height: 52px; flex-shrink: 0; border-radius: 14px; border: 1px solid rgba(94, 234, 212, .55); background: #0a1413; color: var(--bright);
+  display: flex; align-items: center; gap: 12px; padding: 6px 14px; text-align: left; transition: background-color .35s ease, box-shadow .35s ease;
+}
+.slot:hover { background: #0e1d1b; box-shadow: 0 0 18px rgba(94, 234, 212, .22); }
+.slot-hole { width: 8px; height: 28px; border-radius: 4px; background: #000; border: 1px solid var(--teal); flex-shrink: 0; }
+.slot-words { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.slot-main { font-size: 15px; font-weight: 700; }
+.slot-sub { font-size: 11px; color: var(--mute); }
+.slot-end { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--teal); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the plan sheet */
+.sheet {
+  position: fixed; inset: auto 0 0 0; margin: 0 auto; padding: 0; width: 100%; max-width: 560px; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px);
+  border: 1px solid rgba(94, 234, 212, .55); border-bottom: 0; border-radius: 18px 18px 0 0; background: #0a100f; color: var(--ink);
+  overflow-y: auto; box-shadow: 0 -8px 40px rgba(94, 234, 212, .18); animation: sheet-up .38s ease-out both;
+}
+.sheet::backdrop { background: rgba(2, 3, 5, .72); animation: fade .35s ease-out both; }
+.sheet.closing { animation: sheet-down .3s ease-in both; }
+.sheet.closing::backdrop { animation: fade .3s ease-in reverse both; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet-in { padding: 14px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet h2 { margin: 0; font-family: var(--show); font-size: 20px; color: var(--bright); }
+.sheet h3 { margin: 0 0 2px; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+.sheet p { margin: 0; }
+.sheet-close { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: var(--bright); font-size: 13px; font-weight: 700; }
+.offers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.offers li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 1px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.offer-name { font-size: 14px; font-weight: 700; color: var(--bright); }
+.offer-price { font-family: var(--show); font-size: 14px; font-weight: 700; color: var(--teal); white-space: nowrap; text-align: right; }
+.offer-price.ask { font-family: var(--read); font-weight: 400; font-size: 12px; color: var(--mute); align-self: center; }
+.offer-note { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; color: var(--mute); }
+.yours { border-radius: 10px; border: 1px dashed rgba(74, 222, 128, .4); padding: 8px 10px; font-size: 13px; line-height: 1.4; }
+.book { display: flex; flex-direction: column; gap: 6px; }
+.book-key { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 0; background: var(--teal); color: #07080c; font-size: 15px; font-weight: 700; text-decoration: none; }
+.book-key.off { background: transparent; border: 1px solid rgba(94, 234, 212, .4); color: var(--teal); cursor: default; opacity: 1; }
+.billboard { border-radius: 10px; border: 1px solid #3a2a10; background: #000; padding: 8px 10px; font-family: var(--mono); font-size: 12px; color: var(--amber); }
+.billboard a { color: var(--amber); }
+.small { font-size: 12px; line-height: 1.45; color: var(--mute); }
+
+/* ---------------------------------------------------------------- short phones (390 by 664) */
+@media (max-height: 700px) {
+  .cabinet { gap: 6px; padding-top: 8px; }
+  .marquee { padding: 7px 14px 6px; border-radius: 44px 44px 12px 12px; gap: 2px; }
+  .title { font-size: 21px; }
+  .bulbs i { width: 6px; height: 6px; }
+  .chip { height: 48px; }
+  .slot { min-height: 48px; }
+  .sheet-in { gap: 8px; padding-top: 10px; }
+  .offers li { padding: 5px 0; }
+}
+
+/* ---------------------------------------------------------------- Less motion: nearly still, nothing drifts */
+@media (prefers-reduced-motion: reduce) {
+  .bulbs i { animation: none; opacity: .85; }
+  .idle-big { animation: none; }
+  .row.breathe .chip { animation: none; }
+  .idle, .notice { animation: none; }
+  .sheet, .sheet.closing, .sheet::backdrop, .sheet.closing::backdrop { animation: none; }
+}

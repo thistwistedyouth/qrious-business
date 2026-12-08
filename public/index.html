@@ -2,25 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="build" content="BUILD_ID">
-<title>Qrious Business</title>
-<meta name="description" content="Qrious Business, from the Department of Qrious Threads. The machine is being built.">
-<style>
-html,body{margin:0;height:100%;background:#050608;color:#e7e5e4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
-h1{margin:0;font-size:32px;letter-spacing:.06em;color:#fdf2f8;text-shadow:0 0 14px rgba(244,114,182,.7)}
-p{margin:0;max-width:30em;line-height:1.5;color:#a8a29e}
-a{color:#5eead4}
-.notice{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;color:#fbbf24}
-</style>
+<title>Qrious Business: pick a cartridge, see what could be in your window</title>
+<meta name="description" content="One neon machine from the Department of Qrious Threads. Pick a cartridge and see what Clive could build for your business, band or group. Websites from £400.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0a14'/%3E%3Crect x='5' y='8' width='22' height='16' rx='3' fill='none' stroke='%23f472b6' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%235eead4'/%3E%3C/svg%3E">
+<script>document.documentElement.className = 'js';</script>
+<script nomodule>document.documentElement.className = '';</script>
+<link rel="stylesheet" href="machine.css?v=BUILD_ID">
+<script type="module" src="machine.js?v=BUILD_ID"></script>
 </head>
 <body>
-<main>
-<div class="notice">NOTICE FROM THE DEPARTMENT OF QRIOUS THREADS</div>
+
+<!-- The plain page: shown with scripts off, or if the machine cannot start. The prices here repeat public/config.js. -->
+<main id="plain" class="plain">
+<p class="plain-tag">THE DEPARTMENT OF QRIOUS THREADS PRESENTS</p>
 <h1>QRIOUS BUSINESS</h1>
-<p>The machine is being built. Things that work, made with you: websites and small tools for your business.</p>
-<p>See how it is all made at <a href="https://qriouscoding.com/">qriouscoding.com</a></p>
+<p>Qrious Business is one neon machine with a window and a row of cartridges. Each cartridge is a small working demo of something Clive has made: songs with flying words, a drawing that replays itself, a fruit machine that cannot take anything, a site that changes its look. It is here to show what could appear in your own window, whether you run a small business, a band or a community group. The machine needs scripts switched on; this page says the same in plain words.</p>
+<h2>What Clive offers</h2>
+<ul>
+<li>Planning consultation: an online interview, then the pictures. Keep the plan, or hand it over for a build. Ask on the call.</li>
+<li>Website, built in a day or two: from £400. Client-editable and yours to own.</li>
+<li>Hosting: £100 a year.</li>
+<li>Hire Clive as your project developer: ask on the call.</li>
+<li>Mentoring: £60 an hour.</li>
+</ul>
+<p>Booking for planning calls opens soon. Until then, find Clive at <a href="https://qriouscoding.com/">qriouscoding.com</a>.</p>
+<h2>The projects behind the cartridges</h2>
+<ul>
+<li><a href="https://flybywords.com/">Fly By Words</a>: songs with their words flying in time.</li>
+<li><a href="https://qriousart.com/">QriousArt</a>: drawings that remember every stroke.</li>
+<li><a href="https://codingforhumanity.com/">Coding for Humanity</a>: the pledge. Would you burn a tree for this?</li>
+<li><a href="https://qriousfruity.com/">Qrious Fruity</a>: the Department's fruit machine, for 18 and over. It pays out in songs and cards, never money.</li>
+<li><a href="https://qriouscoding.com/">Qrious Coding</a>: Clive's workshop, where all of it is made.</li>
+</ul>
+<p>Therapists: Therapy Web Designs is next door, at <a href="https://therapywebdesigns.co.uk/">therapywebdesigns.co.uk</a>.</p>
+<p>Nothing is kept here: no cookies, no analytics, and nothing you do on this page is sent anywhere.</p>
 </main>
+
+<div id="machine" class="cabinet">
+
+<header class="marquee">
+<p class="presents">THE DEPARTMENT OF QRIOUS THREADS PRESENTS</p>
+<h1 class="title">QRIOUS BUSINESS</h1>
+<div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<div id="ticker" class="ticker" aria-hidden="true"><div id="ticker-line" class="ticker-line"></div></div>
+<p id="ticker-sr" class="sr"></p>
+
+<div id="row" class="row" role="tablist" aria-label="Cartridges" aria-orientation="horizontal"></div>
+
+<section id="window" class="window" role="tabpanel" aria-label="The window. No cartridge is in." tabindex="-1"></section>
+
+<button id="slot" class="slot" type="button" aria-haspopup="dialog">
+<span class="slot-hole" aria-hidden="true"></span>
+<span class="slot-words"><span class="slot-main">Plan my project</span><span class="slot-sub">Builds from £400 · hosting £100 a year</span></span>
+<span class="slot-end" aria-hidden="true">INSERT A CHAT</span>
+</button>
+
+</div>
+
+<dialog id="plan" class="sheet" aria-labelledby="plan-title">
+<div class="sheet-in">
+<div class="sheet-top">
+<h2 id="plan-title">Plan my project</h2>
+<button id="plan-close" class="sheet-close" type="button">Close</button>
+</div>
+<ul id="plan-offers" class="offers"></ul>
+<div class="yours">
+<h3>Your plan</h3>
+<p id="plan-picked"></p>
+</div>
+<div id="plan-book" class="book"></div>
+<p class="billboard">Therapists: <a href="https://therapywebdesigns.co.uk/">Therapy Web Designs is next door</a></p>
+<p class="small">Nothing is kept: no cookies, no analytics, and nothing you do here is sent anywhere. The links out go to other sites with their own terms.</p>
+<p class="small"><a href="https://qriouscoding.com/">See how it is all made at qriouscoding.com</a></p>
+</div>
+</dialog>
+
 </body>
 </html>

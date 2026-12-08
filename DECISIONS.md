@@ -18,3 +18,12 @@ One line per decision Clive has made, the date and his words in quotes. Read bef
 - 8 Dec 2026, planning chat: the two songs are "Legend in the Making" and "You the Glitch" (the welcome demo song and the demo song on Fly By Words). Change them in docs/PLAN.md section 5 C1.
 - 8 Dec 2026, planning chat: the C5 sample businesses (The Corner Cup, Thread & Grain, Low Tide Radio, Steady Steps Coaching, Hartley & Son Joinery, Hill Street Kitchen) and their ideas are invented examples, labelled as such on the site.
 - 8 Dec 2026, planning chat: nothing is kept on the device, not even the mute key or the picked ROMs, so the site needs no privacy choices at all.
+- 8 Dec 2026, leg 1: on a computer the cabinet stands in the middle of a dark room, 560 px wide at most (the plan's simpler choice). To change it: `.cabinet` in public/machine.css.
+- 8 Dec 2026, leg 1: with scripts off, or if the machine cannot start, the plain page shows instead of a blank screen.
+- 8 Dec 2026, leg 1: the page's own files carry the save's number in their address, so a phone never shows an old machine after a save.
+- 8 Dec 2026, leg 1: the plan sheet may scroll inside itself, only when a very short screen or a long list of picked parts needs it. At the three test sizes it does not.
+- 8 Dec 2026, leg 1: the ticker is hidden from screen readers, which get the same advisories once as plain text.
+- 8 Dec 2026, leg 1: an address with no cartridge name puts the machine back to the idle screen.
+- 8 Dec 2026, leg 1: the sketch's "Inter" font is Atkinson Hyperlegible here (the house reading font); Fraunces for C5's Paper look is copied from twd-site-kit and lives only in C5's folder.
+- 8 Dec 2026, leg 1: in C5 the "Generate ideas" key reads "Three more ideas" once ideas are showing, and one quiet line says "Sample businesses, made up to show the idea. Nothing here is kept or sent."
+- 8 Dec 2026, leg 1: the project was put on Clive's computer at twd-workspace/qrious-business, beside the others.
