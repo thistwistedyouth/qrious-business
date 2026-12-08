@@ -1,0 +1,36 @@
+/* C6 Template ROMs: a dark green board with a stack of chips that scrolls inside itself. */
+
+.rm { display: flex; flex-direction: column; background: #050a07; color: #fafaf9; font-family: var(--read); }
+.rm-head { flex-shrink: 0; padding: 12px 14px 8px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid rgba(74, 222, 128, .25); }
+.rm-top { margin: 0; display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; }
+.rm-title { color: #4ade80; }
+.rm-count { color: #fafaf9; white-space: nowrap; }
+.rm-line { margin: 0; font-size: 12px; line-height: 1.4; color: #a8a29e; }
+
+.rm-stack { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 10px 12px 12px; list-style: none; display: flex; flex-direction: column; gap: 8px;
+  scrollbar-color: rgba(74, 222, 128, .5) transparent; scrollbar-width: thin; }
+.rm-item { flex-shrink: 0; }
+.rm-chip { width: 100%; min-height: 52px; box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; text-align: left; font: inherit; }
+.rm-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rm-name { font-size: 13px; font-weight: 700; }
+.rm-kind { font-size: 11px; }
+.rm-tag { flex-shrink: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+
+.rm-lit { border: 1px solid #4ade80; border-left: 6px dotted #4ade80; background: rgba(74, 222, 128, .07); box-shadow: 0 0 12px rgba(74, 222, 128, .22); color: #fafaf9; cursor: pointer;
+  transition: background-color .35s ease, box-shadow .35s ease; }
+.rm-lit .rm-kind { color: #a7d8b5; }
+.rm-lit .rm-tag { color: #4ade80; transition: color .35s ease; }
+.rm-lit[aria-pressed="true"] { background: rgba(74, 222, 128, .22); box-shadow: 0 0 18px rgba(74, 222, 128, .4); }
+.rm-lit[aria-pressed="true"] .rm-tag { color: #fafaf9; }
+.rm-lit:focus-visible { outline: 2px solid #fafaf9; outline-offset: 2px; }
+.rm-dark { border: 1px solid #2a2d2b; border-left: 6px dotted #3a3d3b; background: #0b0d0c; color: #8f8782; }
+.rm-dark .rm-tag { font-size: 9px; }
+
+.rm-foot { flex-shrink: 0; margin: 0; padding: 7px 14px 9px; border-top: 1px solid rgba(74, 222, 128, .18); font-size: 11px; line-height: 1.4; color: #a8a29e; }
+.rm-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container window (max-height: 470px) {
+  .rm-head { padding: 9px 12px 6px; }
+  .rm-chip { min-height: 46px; padding: 5px 9px; }
+  .rm-foot { padding: 5px 12px 7px; }
+}

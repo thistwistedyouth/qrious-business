@@ -1,0 +1,43 @@
+/* C3 Coding for Humanity: dark slate, amber words, a dashed pad where the stamp lands. */
+
+.cfh { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 14px; background: #0d1016; color: #ebe6da; font-family: var(--read); overflow: hidden; }
+.cfh-tag { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: #f0b44c; }
+.cfh-ask { margin: 0; font-family: var(--show); font-size: clamp(26px, 8.4cqw, 38px); line-height: 1.08; font-weight: 700; color: #f0b44c; text-shadow: 0 0 18px rgba(240, 180, 76, .25); }
+.cfh-pledge { margin: 0; font-size: 15px; line-height: 1.55; }
+.cfh-pad { flex: 1 1 0; min-height: 72px; max-height: 150px; border-radius: 14px; border: 1px dashed rgba(240, 180, 76, .45); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cfh-empty { font-size: 13px; color: #a8a29e; }
+.cfh-badge { width: min(260px, 80%); height: auto; transform: rotate(-4deg); filter: drop-shadow(0 0 10px rgba(240, 180, 76, .35)); }
+.cfh-key { flex-shrink: 0; min-height: 50px; border-radius: 12px; border: 0; background: #f0b44c; color: #1a1205; font: 700 16px/1 var(--read); cursor: pointer; transition: background-color .3s ease, transform .3s ease; }
+.cfh-key:active { transform: scale(.98); }
+.cfh-key:focus-visible, .cfh-aim a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.cfh-aim { margin: 0; flex-shrink: 0; font-size: 13px; line-height: 1.5; color: #a8a29e; }
+.cfh-aim a { color: #f0b44c; }
+.cfh-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+/* the stamp: drops in large, hits, settles at a slight angle; the pad gives one small shake as it lands */
+.cfh-land { animation: cfh-land .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes cfh-land {
+  0% { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+  70% { transform: scale(.94) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+.cfh-pad.thump { animation: cfh-thump .5s ease-out .38s both; }
+@keyframes cfh-thump {
+  0%, 100% { transform: none; border-color: rgba(240, 180, 76, .45); }
+  20% { transform: translateY(3px); border-color: rgba(240, 180, 76, .95); }
+  45% { transform: translateY(-1px); }
+  70% { transform: translateY(1px); }
+}
+.cfh-still { animation: cfh-fade .3s ease-out both; }
+@keyframes cfh-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@container window (max-height: 470px) {
+  .cfh { gap: 8px; padding: 12px 14px 10px; }
+  .cfh-ask { font-size: clamp(22px, 7cqw, 30px); }
+  .cfh-pledge { font-size: 14px; line-height: 1.45; }
+  .cfh-key { min-height: 44px; }
+  .cfh-aim { font-size: 12px; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cfh-land, .cfh-pad.thump { animation: none; }
+}

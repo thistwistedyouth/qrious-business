@@ -250,7 +250,7 @@ async function start() {
   function openSheet() {
     const list = plan.list();
     $('#plan-picked').textContent = list.length
-      ? list.join(', ') + '. Mention these on the call.'
+      ? list.join('; ') + '. Mention these on the call.'
       : 'Nothing picked yet. The parts you pick in C6 Template ROMs are listed here.';
     sheet.classList.remove('closing');
     if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
