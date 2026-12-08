@@ -11,4 +11,4 @@ Relay 1, leg 1: the machine, the slot, the plan sheet, and C5 Your business. Cli
 - The TidyCal link for "Book a planning call" (the key says "Booking opens soon" until then).
 
 ## Known issues
-- None yet. The four upload settings are in GitHub (Clive, 8 Dec 2026); the first save will show whether the upload works.
+- THE FIRST UPLOAD WAS REFUSED AT THE LOGIN (card 1 in docs/RELAY.md): FTP_USERNAME or FTP_PASSWORD needs entering again. Until then nothing reaches qriousbusiness.com.

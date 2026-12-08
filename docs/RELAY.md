@@ -73,4 +73,4 @@ Read CLAUDE.md, docs/PLAN.md and docs/RELAY.md in thistwistedyouth/qrious-busine
 ```
 
 ## Cards (parked, for the one list at the stop)
-(None yet.)
+1. THE FIRST UPLOAD WAS REFUSED AT THE LOGIN (planning chat, 8 Dec 2026, 16:40). Run 48108836616: "FTP login refused ... check the username and password secrets" (curl 67). The server address answered, so FTP_SERVER is probably right; FTP_USERNAME or FTP_PASSWORD is not. For Clive: in 20i, open the qriousbusiness.com package, FTP, and copy the username and password; then in GitHub, qrious-business, Settings, Secrets and variables, Actions, edit FTP_USERNAME and FTP_PASSWORD and paste them in again; then Actions, the failed run, Re-run jobs. Leg 1 builds either way and checks the upload again after its own save.
