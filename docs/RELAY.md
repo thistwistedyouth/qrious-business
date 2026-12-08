@@ -24,8 +24,8 @@ If time or a check runs short, a working machine with fewer cartridges is what r
 | 1 | The machine, the slot, the plan sheet, and C5 Your business | Opus, high | DONE 8 Dec 2026 (brief 01) |
 | 2 | C1 Fly By Words with the two songs, and C4 Qrious Fruity | Opus, high | DONE 8 Dec 2026 (brief 02) |
 | 3 | C2 QriousArt, C3 Coding for Humanity, and C6 Template ROMs | Opus, high | DONE 8 Dec 2026 (brief 03) |
-| 4 | The walk, PARTS.md, the diary on qriouscoding.com. THEN THE ONE STOP | Sonnet, high | DONE 8 Dec 2026 (brief 04), waiting for Clive |
-| 5 | After Clive's reply: his changes and the last walk | Sonnet, high | waiting |
+| 4 | The walk, PARTS.md, the diary on qriouscoding.com. THEN THE ONE STOP | Sonnet, high | DONE 8 Dec 2026 (brief 04) |
+| 5 | After Clive's reply: his changes and the last walk | Sonnet, high | DONE 8 Dec 2026 (brief 05). RELAY 1 CLOSED |
 
 ### Leg 1: the machine, the slot, the plan sheet, and C5 Your business
 - Check the upload works: the holding page goes up on the first save and the live page shows its build stamp. If the upload fails, read the run's words (the seed script names the usual mistakes) and park a card for Clive with the exact fix.

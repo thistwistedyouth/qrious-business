@@ -13,6 +13,7 @@ One line per decision Clive has made, the date and his words in quotes. Read bef
 - 8 Dec 2026: Songs in C1: "Copy two full songs in" (into this public repo, with their synced words; anyone could download them).
 - 8 Dec 2026: ROMs lit: "Everything I can build in" (every part on the shelf is lit for customers; only parts not yet written up are dark).
 - 8 Dec 2026: The four upload settings: "Yes, all four are in".
+- 8 Dec 2026: The answer to the stop checklist: "Nothing to change".
 
 ## Made without Clive (each easy to undo)
 - 8 Dec 2026, planning chat: the two songs are "Legend in the Making" and "You the Glitch" (the welcome demo song and the demo song on Fly By Words). Change them in docs/PLAN.md section 5 C1.
